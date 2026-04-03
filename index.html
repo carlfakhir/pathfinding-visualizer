@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinding Visualizer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1117; color: #e6edf3; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    h1 { padding: 1rem; font-size: 1.4rem; color: #58a6ff; letter-spacing: 0.05em; }
+    .controls { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; justify-content: center; }
+    button {
+      padding: 0.45rem 1.1rem; border-radius: 6px; border: 1px solid #30363d;
+      background: #161b22; color: #e6edf3; cursor: pointer; font-size: 0.85rem; transition: background 0.15s;
+    }
+    button:hover { background: #1f6feb; border-color: #58a6ff; }
+    button.active { background: #1f6feb; border-color: #58a6ff; }
+    select { padding: 0.45rem 0.75rem; border-radius: 6px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; font-size: 0.85rem; cursor: pointer; }
+    #legend { display: flex; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.78rem; color: #8b949e; flex-wrap: wrap; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; }
+    #grid { display: grid; border: 1px solid #30363d; cursor: crosshair; user-select: none; }
+    .cell {
+      width: 22px; height: 22px; border: 0.5px solid #21262d; transition: background 0.05s;
+    }
+    .cell.wall    { background: #c9d1d9; }
+    .cell.start   { background: #3fb950; }
+    .cell.end     { background: #f78166; }
+    .cell.visited { background: #1f3a5f; animation: visitAnim 0.05s ease forwards; }
+    .cell.path    { background: #e3b341; animation: pathAnim 0.1s ease forwards; }
+    @keyframes visitAnim { from { transform: scale(0.3); background: #388bfd; } to { transform: scale(1); background: #1f3a5f; } }
+    @keyframes pathAnim  { from { transform: scale(0.5); background: #fff; }     to { transform: scale(1); background: #e3b341; } }
+    #status { margin-top: 0.75rem; font-size: 0.85rem; color: #8b949e; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Pathfinding Visualizer</h1>
+  <div class="controls">
+    <select id="algo">
+      <option value="bfs">BFS</option>
+      <option value="dfs">DFS</option>
+      <option value="dijkstra">Dijkstra</option>
+      <option value="astar">A*</option>
+    </select>
+    <button id="btnVisualize">Visualize</button>
+    <button id="btnClearPath">Clear Path</button>
+    <button id="btnClearAll">Clear All</button>
+    <button id="btnMode" class="active">Draw Walls</button>
+  </div>
+  <div id="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3fb950"></div>Start (drag)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f78166"></div>End (drag)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c9d1d9"></div>Wall</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1f3a5f"></div>Visited</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e3b341"></div>Path</div>
+  </div>
+  <div id="grid"></div>
+  <div id="status">Click to draw walls, then click Visualize.</div>
+  <script src="app.js"></script>
+</body>
+</html>
